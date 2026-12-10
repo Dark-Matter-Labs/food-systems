@@ -527,7 +527,7 @@ footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px;
 </main>
 
 <script>
-// The mark alternates between two forms: fine thread (smooth hairline loops) and stipple (dots).
+// Primary mark: fine thread (smooth hairline loops). Stipple (dots) is kept for the participant groups diagram.
 (function(){
   var ns='http://www.w3.org/2000/svg';
   function rng(seed){ var s=seed; return function(){ s=s*16807%2147483647; return (s-1)/2147483646; }; }
@@ -564,10 +564,10 @@ footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px;
   var dm=document.getElementById('dotmark');
   if(dm) thread(dm,50,50,26,44,22,'#D9A93A',1,2.2,21);
 
-  // Badges behind numbers and discs, alternating thread and stipple
+  // Badges behind numbers and discs: the primary fine-thread mark
   function badge(el,color,i,seed){
     var svg=document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('class','weave'); svg.setAttribute('aria-hidden','true');
-    if(i%2===0) thread(svg,50,50,33,45,70,color,0.95,0.4,seed); else stipple(svg,50,50,31,46,16,color,0.95,0.75,seed);
+    thread(svg,50,50,33,45,70,color,0.95,0.4,seed);
     el.insertBefore(svg,el.firstChild);
   }
   var marks={m1:'#9DB8A6',m2:'#7FA08B',m25:'#5E8570',m3:'#2F4A3C',m4:'#D9A93A',m5:'#17251E'};
