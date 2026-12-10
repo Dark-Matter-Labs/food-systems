@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Situation rooms: design exploration</title>
+<meta name="description" content="A draft method for situation rooms: preparation, modelling, a day and a half in the room, portfolios of responses and follow-through. Piloted on food.">
+<link rel="icon" href="../../assets/fai/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: one long field document. A dark forest masthead with a woven gold ring,
+   then a vertical sequence of numbered stages joined by curved threads, expanded panels below.
+   A deliberate single look (light page, dark masthead); every colour is set explicitly. */
+:root{
+  --forest:#17251E;      /* masthead and deep panels */
+  --moss:#2F4A3C;        /* primary ink for headings and stage marks */
+  --gold:#D9A93A;        /* the one accent: ring, threads, highlights */
+  --gold-soft:#F3E6C4;   /* gold tint for tags */
+  --sage:#E7EDE7;        /* raised panels */
+  --sage-2:#D3DED5;      /* panel borders, stage fills */
+  --page:#FBFBF8;        /* page ground */
+  --ink:#1B2420;         /* body text */
+  --ink-2:#4C5A53;       /* secondary text */
+  --ink-3:#6F7C75;       /* captions */
+  --on-dark:#F4F1E8;     /* text on the masthead */
+  --display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;}
+html,body{background:var(--page);}
+body{margin:0; color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+h1,h2,h3,p{margin:0;}
+h1,h2,h3{text-wrap:balance;} p{text-wrap:pretty;}
+.wrap{max-width:1040px; margin-inline:auto; padding-inline:24px;}
+@media (max-width:600px){ .wrap{padding-inline:16px;} }
+.label{font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3);}
+.serif{font-family:var(--display);}
+em.it{font-family:var(--display); font-style:italic; font-weight:400;}
+
+/* Masthead */
+.mast{background-color:var(--forest); background-image:linear-gradient(90deg, rgba(23,37,30,.86) 0%, rgba(23,37,30,.62) 55%, rgba(23,37,30,.35) 100%), url("forest-path.jpg"); background-size:cover; background-position:center 55%; color:var(--on-dark); position:relative; overflow:hidden;}
+@media (max-width:820px){ .mast{background-image:linear-gradient(180deg, rgba(23,37,30,.82) 0%, rgba(23,37,30,.6) 100%), url("forest-path.jpg");} }
+.mast .wrap{padding-block:28px 72px; display:grid; grid-template-columns:1fr 300px; gap:32px; align-items:center;}
+@media (max-width:820px){ .mast .wrap{grid-template-columns:1fr; padding-block:24px 40px;} .ring{max-width:180px;} }
+.topline{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; grid-column:1/-1; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#BFC8BE; border-bottom:1px solid rgba(244,241,232,.18); padding-bottom:14px;}
+.wordmark{font-family:var(--display); font-size:22px; letter-spacing:0; text-transform:none; color:var(--on-dark);}
+.wordmark{display:inline-flex; align-items:center;}
+.wordmark .dotmark{width:20px; height:20px; margin:0 5px; display:inline-block; vertical-align:middle;}
+.wordmark .dotmark svg{width:100%; height:100%; display:block;}
+.mast h1{font-family:var(--display); font-weight:400; font-size:clamp(42px,6.4vw,78px); line-height:.98; letter-spacing:-0.015em; margin-top:8px;}
+.mast h1 i{color:var(--gold); font-weight:400;}
+.mast .lede{font-size:18px; line-height:1.5; color:#D8DDD3; margin-top:22px; max-width:56ch;}
+.mast .meta{font-size:13px; color:#9FAAA0; margin-top:18px;}
+.ring{width:100%; max-width:300px; aspect-ratio:1; justify-self:center;}
+.ring svg{width:100%; height:100%; display:block;}
+@media (max-width:820px){ .mast .ring{max-width:180px; justify-self:start;} }
+
+/* Legend */
+.legend{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; padding:18px 0 14px; border-bottom:1px solid var(--sage-2); margin-top:28px;}
+.legend .keys{display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-2);}
+.legend .keys span{display:inline-flex; align-items:center; gap:8px;}
+.legend svg{flex:none;}
+
+/* Baseline band */
+.band{background:var(--sage); border:1px solid var(--sage-2); padding:16px 20px; margin-top:22px;}
+.band p{font-size:14.5px; color:var(--ink-2); margin-top:4px;}
+
+/* Stage flow */
+.flow{margin-top:8px;}
+.stage{display:grid; grid-template-columns:132px 1fr; gap:28px; align-items:center; padding:6px 0;}
+.stage.r{grid-template-columns:1fr 132px;}
+.stage.r .mark{order:2;}
+.mark{width:120px; height:120px; border-radius:50%; display:grid; place-content:center; text-align:center; justify-self:center; position:relative; background:var(--page);}
+.mark > div{position:relative; z-index:1;}
+.weave{position:absolute; inset:-14%; width:128%; height:128%; pointer-events:none; overflow:visible;}
+.mark b{font-family:var(--display); font-weight:500; font-size:42px; line-height:1;}
+.mark small{display:block; font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin-top:6px;}
+.m1{color:var(--moss);} .m2{color:var(--moss);} .m25{color:var(--moss);} .m3{color:var(--forest);} .m4{color:#5A4513;} .m5{color:var(--forest);}
+.stage .body h3{font-family:var(--display); font-weight:500; font-size:clamp(24px,2.6vw,30px); line-height:1.1; color:var(--ink); margin-top:4px;}
+.stage .body p{font-size:15px; color:var(--ink-2); margin-top:8px; max-width:62ch;}
+.enables{font-family:var(--display); font-size:17px; color:var(--moss); margin-top:10px !important;}
+.out{font-size:13px; font-weight:600; color:var(--ink); margin-top:6px !important;}
+.pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+.pill{font-size:12px; font-weight:500; padding:4px 10px; border-radius:999px; background:var(--sage); color:var(--moss); border:1px solid var(--sage-2);}
+.pill.gold{background:var(--gold-soft); border-color:#E7D29A; color:#5A4513;}
+.thread{height:56px; display:block; width:100%;}
+.thread path{fill:none; stroke:var(--moss); stroke-width:2;}
+.thread .dash{stroke:var(--gold); stroke-dasharray:5 6;}
+@media (max-width:700px){
+  .stage,.stage.r{grid-template-columns:76px 1fr; gap:16px;}
+  .stage.r .mark{order:0;}
+  .mark{width:72px; height:72px;}
+  .mark b{font-size:26px;} .mark small{display:none;}
+  .thread{display:none;}
+  .stage{padding:14px 0; border-top:1px solid var(--sage-2); align-items:start;}
+}
+
+/* Expanded panels */
+.panel{background:var(--sage); border:1px solid var(--sage-2); padding:28px; margin-top:40px; position:relative;}
+@media (max-width:600px){ .panel{padding:20px 16px;} }
+.panel h2{font-family:var(--display); font-weight:500; font-size:clamp(28px,3.4vw,38px); line-height:1.05; color:var(--ink); margin-top:6px;}
+.panel > p.sub{font-size:15px; color:var(--ink-2); margin-top:8px; max-width:70ch;}
+.panel.dark{background:var(--forest); border-color:var(--forest); color:var(--on-dark);}
+.panel.dark h2{color:var(--on-dark);} .panel.dark .label{color:#AEB8AF;} .panel.dark p.sub{color:#CFD6CC;}
+
+/* Models */
+.models{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:22px;}
+@media (max-width:820px){ .models{grid-template-columns:1fr;} }
+.model{background:var(--page); border:1px solid var(--sage-2); border-top:3px solid var(--gold); padding:16px; min-width:0;}
+.model h3{font-family:var(--display); font-weight:500; font-size:22px; color:var(--moss); margin-top:4px;}
+.model > p:not(.label){font-size:14px; color:var(--ink-2); margin-top:8px;}
+.model .sw{font-size:13.5px !important;}
+.model .sw b{display:inline-block; min-width:56px; font-weight:600; color:var(--ink);}
+.compare{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px;}
+@media (max-width:820px){ .compare{grid-template-columns:1fr;} }
+.compare div{border-left:3px solid var(--moss); padding:2px 0 2px 12px;}
+.compare b{display:block; font-size:14.5px;}
+.compare span{font-size:14px; color:var(--ink-2);}
+
+/* Room timeline */
+.days{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px;}
+@media (max-width:760px){ .days{grid-template-columns:1fr;} }
+.day{background:var(--page); border:1px solid var(--sage-2); padding:18px; min-width:0;}
+.day h3{font-family:var(--display); font-weight:500; font-size:22px; color:var(--moss);}
+.blocks{list-style:none; padding:0; margin:12px 0 0; counter-reset:b;}
+.blocks li{display:grid; grid-template-columns:30px 1fr; gap:10px; padding:10px 0; border-top:1px solid var(--sage);}
+.blocks li::before{counter-increment:b; content:counter(b); width:24px; height:24px; border-radius:50%; background:var(--gold-soft); color:#5A4513; font-size:12px; font-weight:600; display:grid; place-content:center;}
+.blocks b{display:block; font-weight:600; font-size:14.5px;}
+.blocks span{font-size:14px; color:var(--ink-2);}
+.horizons{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;}
+@media (max-width:560px){ .horizons{grid-template-columns:1fr;} }
+.horizons div{border-left:3px solid var(--gold); padding:4px 0 4px 12px; font-size:14px; color:var(--ink-2);}
+.horizons b{display:block; color:var(--ink); font-size:14.5px;}
+
+/* Formats ladder */
+.ladder{display:grid; grid-template-columns:1fr 1.2fr 1fr; gap:0; margin-top:22px; align-items:stretch;}
+@media (max-width:760px){ .ladder{grid-template-columns:1fr;} }
+.rung{padding:18px; border:1px solid var(--sage-2); background:var(--page); min-width:0;}
+.rung + .rung{border-left:none;}
+@media (max-width:760px){ .rung + .rung{border-left:1px solid var(--sage-2); border-top:none;} }
+.rung.core{background:var(--moss); color:var(--on-dark); border-color:var(--moss);}
+.rung h3{font-family:var(--display); font-weight:500; font-size:22px;}
+.rung ul{margin:10px 0 0; padding-left:18px; font-size:14px;}
+.rung li+li{margin-top:4px;}
+.rung .note{font-size:12.5px; margin-top:12px; opacity:.85;}
+.rule{display:flex; gap:12px; align-items:flex-start; margin-top:14px; font-size:14px; color:var(--ink-2);}
+.rule b{color:var(--ink);}
+
+/* Outputs */
+.assets{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px;}
+@media (max-width:860px){ .assets{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:480px){ .assets{grid-template-columns:1fr;} }
+.asset{background:rgba(244,241,232,.06); border:1px solid rgba(244,241,232,.16); padding:16px; min-width:0;}
+.asset svg{width:40px; height:40px; display:block;}
+.asset h3{font-family:var(--display); font-weight:500; font-size:21px; margin-top:12px; color:var(--on-dark);}
+.asset p{font-size:13.5px; color:#CFD6CC; margin-top:6px;}
+.asset .proof{font-size:12.5px; color:var(--gold); margin-top:10px;}
+
+/* Follow-through engine */
+.engine{display:grid; grid-template-columns:1fr 40px 1fr 40px 1fr; align-items:center; margin-top:24px;}
+@media (max-width:820px){ .engine{grid-template-columns:1fr;} .engine .arrow{transform:rotate(90deg); justify-self:center; margin:4px 0;} }
+.node{text-align:center;}
+.node .disc{width:118px; height:118px; border-radius:50%; margin:0 auto; display:grid; place-content:center; padding:22px; font-size:12px; line-height:1.3; position:relative; font-weight:500;}
+.node .disc > span{position:relative; z-index:1;}
+.node h3{font-family:var(--display); font-weight:500; font-size:19px; margin-top:10px;}
+.node p{font-size:13px; color:var(--ink-2); margin:6px auto 0; max-width:30ch;}
+.arrow{display:block; width:40px; height:16px;}
+.arrow path{fill:none; stroke:var(--moss); stroke-width:1.6;}
+.forms{display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:22px;}
+.checks{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px;}
+@media (max-width:700px){ .checks{grid-template-columns:repeat(2,1fr);} }
+.check{background:var(--page); border:1px solid var(--sage-2); padding:12px; min-width:0;}
+.check b{display:block; font-family:var(--display); font-size:18px; color:var(--moss); font-weight:500;}
+.check span{font-size:13px; color:var(--ink-2);}
+
+/* Participants rings */
+.people{display:grid; grid-template-columns:minmax(260px,400px) 1fr; gap:28px; margin-top:22px; align-items:center;}
+@media (max-width:820px){ .people{grid-template-columns:1fr;} }
+.rings{width:100%; aspect-ratio:1; max-width:400px; justify-self:center;}
+.rings svg{width:100%; height:100%; display:block;}
+.rings text{font-family:var(--sans); font-size:12px; fill:var(--ink); paint-order:stroke; stroke:#E7EDE7; stroke-width:5px; stroke-linejoin:round;}
+.rings .t-dark{fill:var(--on-dark);}
+.tiers{display:grid; gap:10px;}
+.tier{display:grid; grid-template-columns:14px 1fr; gap:12px; align-items:start;}
+.tier i{width:14px; height:14px; border-radius:50%; margin-top:4px; display:block;}
+.tier b{display:block; font-size:15px;}
+.tier span{font-size:14px; color:var(--ink-2);}
+.anchor{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px;}
+@media (max-width:700px){ .anchor{grid-template-columns:1fr;} }
+.anchor > div{background:var(--page); border:1px solid var(--sage-2); padding:16px; min-width:0;}
+.anchor h3{font-family:var(--display); font-weight:500; font-size:20px; color:var(--moss);}
+.anchor ul{margin:8px 0 0; padding-left:18px; font-size:14px; color:var(--ink-2);}
+.anchor li+li{margin-top:4px;}
+
+/* Purpose */
+.purpose{background:var(--moss); color:var(--on-dark); padding:26px 28px; margin-top:40px;}
+.purpose .label{color:#C9D3C8;}
+.purpose h2{font-family:var(--display); font-weight:400; font-size:clamp(26px,3.2vw,36px); line-height:1.1; margin-top:8px;}
+.purpose h2 i{color:var(--gold);}
+.purpose p{font-size:15px; color:#D5DCD2; margin-top:8px;}
+.open{margin-top:28px;}
+.open ol{margin:10px 0 0; padding-left:22px; font-size:15px; color:var(--ink-2);}
+.open li+li{margin-top:6px;}
+footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--ink-3);}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important;} }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="topline"><span class="wordmark" aria-label="situation rooms">situation<span class="dotmark" aria-hidden="true"><svg id="dotmark" viewBox="0 0 100 100"></svg></span>rooms</span><span>Method draft for the steering board, 10 December 2026</span></div>
+    <div>
+      <p class="label" style="color:#BFC8BE">Dark Matter Labs, Systems Transformation Hub, EIT Climate-KIC</p>
+      <h1>Design<br><i>exploration</i></h1>
+      <p class="lede">From a cascade on a map to a portfolio of responses each institution can carry forward. A structured process of preparation, at least a day and a half in the room, and follow-through, piloted on food.</p>
+      <p class="meta">Working draft. Structure, timings and costs are proposals for the board to change.</p>
+    </div>
+    <div class="ring" aria-hidden="true"><svg id="ring" viewBox="0 0 300 300"></svg></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="legend">
+    <span class="label">Six stages / one continuing process</span>
+    <span class="keys">
+      <span><svg width="34" height="8"><path d="M0 4h34" stroke="#2F4A3C" stroke-width="2"/></svg>Process</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="#E9D49F"/></svg>Output carried forward</span>
+    </span>
+  </div>
+
+  <div class="band">
+    <p class="label">Existing action and relationships / the baseline we start from</p>
+    <p>Institutions already hold exposures, plans, playbooks and relationships. We map what exists before adding anything, and keep checking it at every stage: the Nutrition Cascade model, the Camden cascade map, partners’ networks and participants’ own risk work.</p>
+  </div>
+
+  <section class="flow" aria-label="The six stages">
+    <svg class="thread" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M6.3 0 V56" vector-effect="non-scaling-stroke"/></svg>
+
+    <div class="stage">
+      <div class="mark m1"><div><b>01</b><small>Sense</small></div></div>
+      <div class="body">
+        <p class="label">Before the room / 16 to 8 weeks out</p>
+        <h3>Listen and map the exposure</h3>
+        <p>One-to-one interviews with every participant: what they are exposed to, what they can change, where their hands are tied and where their red lines sit. A first cascade map for the chosen shock, built from those conversations and existing models.</p>
+        <p class="enables">Enables: a room that already knows its own constraints.</p>
+        <div class="pills"><span class="pill">Interviews</span><span class="pill">Input sessions</span><span class="pill gold">Draft cascade map</span></div>
+      </div>
+    </div>
+    <svg class="thread" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M6.3 0 C6.3 30, 93.7 26, 93.7 56" vector-effect="non-scaling-stroke"/></svg>
+
+    <div class="stage r">
+      <div class="mark m2"><div><b>02</b><small>Model</small></div></div>
+      <div class="body">
+        <p class="label">Before the room / from 10 weeks out, up to 20</p>
+        <h3>Model three futures, three ways</h3>
+        <p>Three models of how the shock could unfold, each built with a different method. Comparing them tests the edges of tools such as our Camden Nutrition Cascade: where each is strong, where it breaks, and what none of them sees. Detail below.</p>
+        <p class="enables">Enables: evidence the room can trust, and a craft for doing this well.</p>
+        <div class="pills"><span class="pill">Three methods</span><span class="pill">Tool testing</span><span class="pill gold">Model comparison</span></div>
+      </div>
+    </div>
+    <svg class="thread" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M93.7 0 C93.7 30, 6.3 26, 6.3 56" vector-effect="non-scaling-stroke"/></svg>
+
+    <div class="stage">
+      <div class="mark m25"><div><b>03</b><small>Scenario</small></div></div>
+      <div class="body">
+        <p class="label">Before the room / 8 to 1 weeks out</p>
+        <h3>Build the scenario and rehearse it</h3>
+        <p>One plausible shock, written in finance language with near-term horizons, drawing on the three models. For food: a spring with high fertiliser costs and a strong El Niño, followed into prices, claims, loan books and public budgets. Data and visualisation let the room see the cascade. We design the three food futures for the evening dinner alongside it. The team runs the full session beforehand, playing the participants.</p>
+        <p class="enables">Enables: a shared picture nobody has to take on trust.</p>
+        <div class="pills"><span class="pill">Scenario pack</span><span class="pill">Visualisation</span><span class="pill">Three food futures</span><span class="pill gold">Full rehearsal</span></div>
+      </div>
+    </div>
+    <svg class="thread" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M6.3 0 C6.3 30, 93.7 26, 93.7 56" vector-effect="non-scaling-stroke"/></svg>
+
+    <div class="stage r">
+      <div class="mark m3"><div><b>04</b><small>The room</small></div></div>
+      <div class="body">
+        <p class="label">In the room / at least a day and a half</p>
+        <h3>Trace the cascade into each institution</h3>
+        <p>Eight to ten people who hold the risk and the decisions. The cascade is followed into every institution present, then the group works through the space for action on two horizons. No action leaves the room assigned to someone who is not in it. Detail below.</p>
+        <p class="enables">Enables: responses owned by the people in the room.</p>
+        <div class="pills"><span class="pill">Off the record</span><span class="pill">Future food dinner</span><span class="pill">Two horizons</span><span class="pill gold">Indicative portfolios</span></div>
+      </div>
+    </div>
+    <svg class="thread" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M93.7 0 C93.7 30, 6.3 26, 6.3 56" vector-effect="non-scaling-stroke"/></svg>
+
+    <div class="stage">
+      <div class="mark m4"><div><b>05</b><small>Portfolios</small></div></div>
+      <div class="body">
+        <p class="label">From the room / months 1 to 6</p>
+        <h3>Shape a portfolio of responses for each institution</h3>
+        <p>In the room, each institution sketches its most viable indicative portfolio of responses within its own remit, and sees where it overlaps with the others. Afterwards we work inside each institution, on its own terms and through its own frameworks, to structure the portfolio in more detail and help socialise the frame internally. With an institution like the European Central Bank, that work starts before anyone has left the room.</p>
+        <p class="enables">Enables: a workflow inside each institution, not a list of promises.</p>
+        <div class="pills"><span class="pill">Portfolio per institution</span><span class="pill">Overlap map</span><span class="pill">Playbook</span><span class="pill gold">Follow-up workflows</span></div>
+      </div>
+    </div>
+    <svg class="thread" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M6.3 0 C6.3 30, 93.7 26, 93.7 56" vector-effect="non-scaling-stroke"/></svg>
+
+    <div class="stage r">
+      <div class="mark m5"><div><b>06</b><small>Renew</small></div></div>
+      <div class="body">
+        <p class="label">Between rooms / continuing</p>
+        <h3>Report, reflect and carry forward</h3>
+        <p>Short reporting for participants and backers, a reflection session, an updated cascade map, and what we learned about the models. What we learn sharpens the method and becomes the starting point for the next room: labour, then ecological assets.</p>
+        <p class="enables">Enables: a standing capability, not a one-off event.</p>
+        <div class="pills"><span class="pill">Report</span><span class="pill">Reflection session</span><span class="pill">Model lessons</span><span class="pill gold">Next room</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Models -->
+  <section class="panel" aria-labelledby="models-h">
+    <p class="label">Expanded / inside stage 02</p>
+    <h2 id="models-h">Three futures, three ways of modelling them</h2>
+    <p class="sub">From about ten weeks before the room, or up to twenty where the subject or the data needs it, we build three models of how the shock could unfold. Each uses a different method, on purpose. Setting them side by side shows what each tool is good for, where it fails, and what none of them sees.</p>
+    <div class="models">
+      <div class="model">
+        <p class="label">Model A</p>
+        <h3>Cascade map</h3>
+        <p>Qualitative and built with people on the ground, like our Camden Nutrition Cascade: pathways, feedback loops and timing windows.</p>
+        <p class="sw"><b>Strong</b> Legible, grounded in local knowledge, good at social tipping points.</p>
+        <p class="sw"><b>Weak</b> Illustrative weights, no calibration, depends on who is in the conversation.</p>
+      </div>
+      <div class="model">
+        <p class="label">Model B</p>
+        <h3>Quantitative simulation</h3>
+        <p>A system-dynamics or stress-test model of prices, claims, credit and public budgets.</p>
+        <p class="sw"><b>Strong</b> Numbers finance teams recognise, and sensitivity to assumptions.</p>
+        <p class="sw"><b>Weak</b> False precision, and blind to behaviour and politics it was not built for.</p>
+      </div>
+      <div class="model">
+        <p class="label">Model C</p>
+        <h3>AI-assisted exploration</h3>
+        <p>Agent-based or language-model ensembles that generate and stress many possible paths.</p>
+        <p class="sw"><b>Strong</b> Breadth and speed, and surfaces couplings people miss.</p>
+        <p class="sw"><b>Weak</b> Hard to audit, and limited by what the models were trained on.</p>
+      </div>
+    </div>
+    <div class="compare">
+      <div><b>Into the room</b><span>Where the three agree, the room can act with confidence. Where they diverge, that is the uncertainty to plan around. The three futures also become the three courses of the future food dinner.</span></div>
+      <div><b>Into the craft</b><span>Each comparison teaches us how to do this work well: which tool to trust for which question, and how to show uncertainty honestly to senior people.</span></div>
+      <div><b>Into the technology</b><span>A chance to develop the underlying tools with technology partners, such as Anthropic and Microsoft, among others. To explore.</span></div>
+    </div>
+  </section>
+
+  <!-- Inside the room -->
+  <section class="panel" aria-labelledby="room-h">
+    <p class="label">Expanded / inside stage 04</p>
+    <h2 id="room-h">A day and a half in the room</h2>
+    <p class="sub">Long enough to absorb the evidence, trace the cascade to every institution present and work through what could be done. A proposed running order for the food pilot.</p>
+    <div class="days">
+      <div class="day">
+        <h3>Day one / the cascade</h3>
+        <ol class="blocks">
+          <li><div><b>Arrival and ground rules</b><span>Off the record. Why each person is here, in their own words from the interviews.</span></div></li>
+          <li><div><b>The shock unfolds</b><span>The scenario in timed rounds, with the cascade map and data on screen.</span></div></li>
+          <li><div><b>Into each institution</b><span>Each participant traces what lands on their book, with their own models where they bring them.</span></div></li>
+          <li><div><b>Where it joins up</b><span>The dependencies between institutions, and the decisions currently split between them.</span></div></li>
+          <li><div><b>Evening / the future food dinner</b><span>Participants are immersed in three different food futures, one for each course, each served and staged as it might really unfold. Part theatre, part deep immersion: it moves the group’s understanding and cohesion into an embodied place before the work of the next day.</span></div></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>Day two / the response</h3>
+        <ol class="blocks">
+          <li><div><b>The allocation question</b><span>If this risk is plausible, how much of your book should manage it, and through what?</span></div></li>
+          <li><div><b>Responses on two horizons</b><span>What softens this shock now, and what has to be built before the next one.</span></div></li>
+          <li><div><b>A portfolio for each institution</b><span>A supported exercise: each institution sketches its most viable indicative portfolio of responses within its own remit.</span></div></li>
+          <li><div><b>Where portfolios overlap</b><span>The portfolios side by side: where responses reinforce one another, where they collide, and what only works together.</span></div></li>
+          <li><div><b>What happens next, per institution</b><span>A likely workflow for each organisation, agreed before anyone leaves, fitted to how it works.</span></div></li>
+        </ol>
+        <div class="horizons">
+          <div><b>Now</b>Levers that make the shock less damaging</div>
+          <div><b>Next</b>Investments so the next one does less harm</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formats -->
+  <section class="panel" aria-labelledby="formats-h">
+    <p class="label">Formats / protecting the integrity of the room</p>
+    <h2 id="formats-h">Not every gathering is a situation room</h2>
+    <p class="sub">Events and shorter sessions feed the room or carry its results outward. Only the full process is called a situation room.</p>
+    <div class="ladder">
+      <div class="rung">
+        <p class="label">Before</p>
+        <h3>Feeding formats</h3>
+        <ul><li>One-to-one interviews</li><li>Input sessions with experts</li><li>Seeding conversations at events such as Davos or Munich</li></ul>
+        <p class="note">Gathers evidence, finds participants, builds interest.</p>
+      </div>
+      <div class="rung core">
+        <p class="label" style="color:#C9D3C8">The product</p>
+        <h3>The situation room</h3>
+        <ul><li>At least a day and a half</li><li>Eight to ten people who hold the risk</li><li>Our method and our format, wherever it is hosted</li></ul>
+        <p class="note">Hosts can offer a venue and invitations. They don’t co-design the room.</p>
+      </div>
+      <div class="rung">
+        <p class="label">After</p>
+        <h3>Carrying formats</h3>
+        <ul><li>Reporting to participants and backers</li><li>Reflection sessions</li><li>Briefings for a wider audience</li></ul>
+        <p class="note">Spreads what was learned without diluting the room.</p>
+      </div>
+    </div>
+    <p class="rule"><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="#D9A93A" stroke-width="2"/></svg><span><b>Two rules.</b> No more than about 10% of resources go on panels and seeding formats. We don’t pay to appear at other organisations’ events.</span></p>
+  </section>
+
+  <!-- Outputs -->
+  <section class="panel dark" aria-labelledby="out-h">
+    <p class="label">Outputs / four strategic assets</p>
+    <h2 id="out-h">What every room leaves behind</h2>
+    <p class="sub">The test of success: when a shock like the one in the room arrives, there is a playbook to hand and people who already know who to call.</p>
+    <div class="assets">
+      <div class="asset">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="10" r="4" fill="#D9A93A"/><circle cx="30" cy="10" r="4" fill="none" stroke="#D9A93A" stroke-width="1.6"/><circle cx="20" cy="30" r="4" fill="none" stroke="#D9A93A" stroke-width="1.6"/><path d="M12 10h14M10 13l8 13M28 13l-6 13" stroke="#F4F1E8" stroke-width="1.2" fill="none"/></svg>
+        <h3>Cascade map</h3>
+        <p>How the shock moves through the system and where it lands, institution by institution.</p>
+        <p class="proof">Proven in Camden, where the spring map anticipated the year.</p>
+      </div>
+      <div class="asset">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="6" width="22" height="28" rx="2" fill="none" stroke="#D9A93A" stroke-width="1.6"/><path d="M14 14h12M14 20h12M14 26h8" stroke="#F4F1E8" stroke-width="1.2"/></svg>
+        <h3>Scenario playbook</h3>
+        <p>What each institution could do when the shock arrives, and who it needs to work with. Something to pull off the shelf in a crisis.</p>
+      </div>
+      <div class="asset">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#D9A93A" stroke-width="1.6"/><circle cx="20" cy="7" r="3" fill="#F4F1E8"/><circle cx="31" cy="26" r="3" fill="#F4F1E8"/><circle cx="9" cy="26" r="3" fill="#F4F1E8"/></svg>
+        <h3>Network</h3>
+        <p>People who know one another and will make the right phone calls when it matters.</p>
+      </div>
+      <div class="asset">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V14" stroke="#F4F1E8" stroke-width="1.4"/><path d="M20 20c-6 0-9-4-9-9 5 0 9 3 9 9zM20 16c5 0 8-3 8-8-4 0-8 3-8 8z" fill="#D9A93A"/></svg>
+        <h3>Indicative portfolios</h3>
+        <p>For each institution, a viable set of responses within its own remit, including no-regret first moves, with the overlaps between institutions made visible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolios and follow-through -->
+  <section class="panel" aria-labelledby="ft-h">
+    <p class="label">Expanded / inside stage 05</p>
+    <h2 id="ft-h">From responses to portfolios</h2>
+    <p class="sub">The room opens a portfolio of responses for each institution. Follow-through happens inside each organisation, at its own pace and in its own way, so the frame and the portfolio take root where the decisions are made.</p>
+    <div class="engine">
+      <div class="node"><div class="disc" data-weave="#7FA08B" style="color:#1B2420"><span>Responses explored together</span></div><h3>Shared exploration</h3><p>Levers now and investments for next time, across everyone in the room.</p></div>
+      <svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8h34M30 3l6 5-6 5"/></svg>
+      <div class="node"><div class="disc" data-weave="#D9A93A" style="color:#1B2420"><span>One indicative portfolio per institution</span></div><h3>Portfolios and overlaps</h3><p>Built in the room with support, each within the institution’s remit, with overlaps mapped.</p></div>
+      <svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8h34M30 3l6 5-6 5"/></svg>
+      <div class="node"><div class="disc" data-weave="#2F4A3C" style="color:#1B2420"><span>Structured inside each organisation</span></div><h3>Institutional workflows</h3><p>Detailed structuring through each institution’s own framework, and the frame socialised internally.</p></div>
+    </div>
+    <div class="forms">
+      <span class="pill">Policy and rules</span><span class="pill">Allocation and lending</span><span class="pill">Underwriting and cover</span><span class="pill">Supervision and stress tests</span><span class="pill">Preparedness and operations</span><span class="pill">Joint moves across institutions</span>
+    </div>
+    <div class="checks">
+      <div class="check"><b>Day 2</b><span>Each institution leaves with its indicative portfolio and an agreed next step</span></div>
+      <div class="check"><b>Month 1</b><span>A working session inside each institution, on its terms; playbook shared</span></div>
+      <div class="check"><b>Month 3</b><span>Portfolio structured through the institution’s own framework; frame socialised internally</span></div>
+      <div class="check"><b>Month 6</b><span>The overlap map revisited, joint moves agreed, lessons carried into the next room</span></div>
+    </div>
+  </section>
+
+  <!-- Participants and anchor -->
+  <section class="panel" aria-labelledby="pp-h">
+    <p class="label">Participants and anchor</p>
+    <h2 id="pp-h">Who is in the room, and who holds it</h2>
+    <p class="sub">We invite the institutions that hold the risk, not those who advise them. An anchor partner lends legitimacy and a venue; the format stays ours.</p>
+    <div class="people">
+      <div class="rings" aria-label="Rings of participation, from the anchor at the centre to the wider network outside">
+        <svg viewBox="0 0 400 400" role="img">
+          <title>Rings of participation</title>
+          <g id="ringweave"></g>
+          <text x="200" y="204" text-anchor="middle" font-weight="600">Anchor</text>
+          <text x="200" y="146" text-anchor="middle" font-weight="600">8 to 10 seats</text>
+          <text x="200" y="262" text-anchor="middle" class="t-dark">risk holders</text>
+          <text x="200" y="86" text-anchor="middle" font-weight="600">Observers and experts</text>
+          <text x="200" y="330" text-anchor="middle">input, not seats</text>
+          <text x="200" y="30" text-anchor="middle" font-weight="600">Wider network</text>
+          <text x="200" y="384" text-anchor="middle">connectors and partners</text>
+        </svg>
+      </div>
+      <div class="tiers">
+        <div class="tier"><i style="background:#D9A93A"></i><div><b>Anchor</b><span>A host with standing among the participants, such as a central bank or public bank. Offers venue, invitations and legitimacy.</span></div></div>
+        <div class="tier"><i style="background:#2F4A3C"></i><div><b>Seats</b><span>Director level or above, with the remit to act: central banks and supervisors, public and development banks, insurers, banks lending to food and farming, pension funds and long-term investors, policymakers and regional leaders. Security and civil preparedness where relevant.</span></div></div>
+        <div class="tier"><i style="background:#D3DED5;border:1px solid #B9CDBE"></i><div><b>Observers and experts</b><span>Modellers, researchers and steering-board members in fixed slots with a specific ask. They inform the room without taking a seat.</span></div></div>
+        <div class="tier"><i style="background:#F3E6C4;border:1px solid #E7D29A"></i><div><b>Wider network</b><span>Connectors and partners who open doors, including Collaborative members who will join later rooms.</span></div></div>
+      </div>
+    </div>
+    <div class="anchor">
+      <div>
+        <h3>What we look for in an anchor</h3>
+        <ul><li>Holds risk itself and has standing with the other participants</li><li>Can host at least a day and a half and invite at the right level</li><li>Accepts that the method and format are ours</li><li>Ideally co-funds the room or the programme</li></ul>
+      </div>
+      <div>
+        <h3>Open for the board</h3>
+        <ul><li>Do we need an anchor before the method is fixed, or after?</li><li>Do we bring in an external methodology partner, or design in-house?</li><li>Seniority: the top, or one or two levels below, depending on who holds the remit</li><li>Europe only, or along the value chain to Asia?</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="purpose" aria-labelledby="purpose-h">
+    <p class="label">The purpose</p>
+    <h2 id="purpose-h">Prepare before the shock. <i>Leave with a portfolio you can act on.</i></h2>
+    <p>Non-financial return: institutions that understand the cascading risks they hold, and a workflow inside each of them to act on it. Over time, a standing capability that runs rooms on labour, ecological assets and other connected risks.</p>
+  </section>
+
+  <section class="open" aria-labelledby="open-h">
+    <p class="label" id="open-h">To develop before 30 January</p>
+    <ol>
+      <li>Method options for each stage, drawing on the board’s templates and experience</li>
+      <li>The cost of one full room across preparation, the room and follow-up</li>
+      <li>A name and identity for the process (this page is a first sketch)</li>
+      <li>The anchor and methodology-partner decisions</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Builds on: the Nutrition Cascade and the Camden cascade map.</span>
+    <span>Situation rooms / method draft / 10 December 2026</span>
+  </footer>
+</main>
+
+<script>
+// The mark alternates between two forms: fine thread (smooth hairline loops) and stipple (dots).
+(function(){
+  var ns='http://www.w3.org/2000/svg';
+  function rng(seed){ var s=seed; return function(){ s=s*16807%2147483647; return (s-1)/2147483646; }; }
+  function curve(pts){
+    var n=pts.length, d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(var i=0;i<n;i++){ var p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+      d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1); }
+    return d+'Z';
+  }
+  function loops(r,cx,cy,rmin,rmax,count,verts,jit,fn){
+    for(var k=0;k<count;k++){
+      var base=rmin+r()*(rmax-rmin), n=Math.max(4,Math.round(verts+(r()-0.5)*verts*0.3)), rot=r()*Math.PI*2, pts=[];
+      for(var i=0;i<n;i++){ var a=rot+i/n*Math.PI*2, rad=base+(r()-0.5)*jit; pts.push([cx+Math.cos(a)*rad, cy+Math.sin(a)*rad]); }
+      fn(pts, r);
+    }
+  }
+  function thread(g,cx,cy,rmin,rmax,count,color,op,w,seed){
+    var r=rng(seed), jit=Math.max(1.5,(rmax-rmin)*0.15);
+    loops(r,cx,cy,rmin,rmax,count,14,jit,function(pts,r){
+      var p=document.createElementNS(ns,'path'); p.setAttribute('d',curve(pts)); p.setAttribute('fill','none');
+      p.setAttribute('stroke',color); p.setAttribute('stroke-width',(w*(0.75+r()*0.5)).toFixed(2)); p.setAttribute('stroke-opacity',(op*(0.55+r()*0.45)).toFixed(2)); g.appendChild(p);
+    });
+  }
+  function stipple(g,cx,cy,rmin,rmax,count,color,op,dotR,seed){
+    var r=rng(seed), jit=Math.max(2,(rmax-rmin)*0.22);
+    loops(r,cx,cy,rmin,rmax,count,40,jit,function(pts,r){
+      var o=(op*(0.55+r()*0.45)).toFixed(2);
+      pts.forEach(function(q){ var c=document.createElementNS(ns,'circle'); c.setAttribute('cx',q[0].toFixed(1)); c.setAttribute('cy',q[1].toFixed(1)); c.setAttribute('r',dotR); c.setAttribute('fill',color); c.setAttribute('fill-opacity',o); g.appendChild(c); });
+    });
+  }
+  // Masthead: fine thread in white
+  var ring=document.getElementById('ring');
+  if(ring) thread(ring,150,150,88,128,110,'#FFFFFF',0.95,0.35,21);
+  var dm=document.getElementById('dotmark');
+  if(dm) thread(dm,50,50,26,44,22,'#D9A93A',1,2.2,21);
+
+  // Badges behind numbers and discs, alternating thread and stipple
+  function badge(el,color,i,seed){
+    var svg=document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('class','weave'); svg.setAttribute('aria-hidden','true');
+    if(i%2===0) thread(svg,50,50,33,45,70,color,0.95,0.4,seed); else stipple(svg,50,50,31,46,16,color,0.95,0.75,seed);
+    el.insertBefore(svg,el.firstChild);
+  }
+  var marks={m1:'#9DB8A6',m2:'#7FA08B',m25:'#5E8570',m3:'#2F4A3C',m4:'#D9A93A',m5:'#17251E'};
+  document.querySelectorAll('.mark').forEach(function(el,i){ for(var c in marks){ if(el.classList.contains(c)) badge(el,marks[c],i,11+i*7); } });
+  document.querySelectorAll('.disc[data-weave]').forEach(function(el,i){ badge(el,el.getAttribute('data-weave'),i,91+i*13); });
+
+  // Participant rings: bands alternate stipple and thread
+  var g=document.getElementById('ringweave');
+  if(g){
+    stipple(g,200,200,150,190,18,'#D9A93A',0.6,1.1,5);
+    thread(g,200,200,104,138,80,'#9DB8A6',0.85,0.5,9);
+    stipple(g,200,200,54,88,16,'#2F4A3C',0.85,1.1,13);
+    thread(g,200,200,22,40,50,'#D9A93A',0.95,0.6,17);
+  }
+})();
+</script>
+</body>
+</html>

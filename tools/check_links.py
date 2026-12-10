@@ -60,8 +60,8 @@ def external_problems(pages):
 
 
 def main(argv):
-    # Top-level pages plus link-only pages kept in subfolders such as BR/.
-    pages = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("BR/*.html"))
+    # Top-level pages plus link-only pages kept in subfolders such as BR/ and situation-rooms/.
+    pages = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("BR/*.html")) + sorted(ROOT.glob("situation-rooms/**/*.html"))
     internal = internal_problems(pages)
     for line in internal:
         print("BROKEN", line)
