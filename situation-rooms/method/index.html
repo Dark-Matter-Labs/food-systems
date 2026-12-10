@@ -203,6 +203,7 @@ em.it{font-family:var(--display); font-style:italic; font-weight:400;}
 .purpose h2 i{color:var(--gold);}
 .purpose p{font-size:15px; color:#D5DCD2; margin-top:8px;}
 .open{margin-top:28px;}
+.open-note{font-size:15px; color:var(--ink-2); margin-top:10px; max-width:70ch;}
 .open ol{margin:10px 0 0; padding-left:22px; font-size:15px; color:var(--ink-2);}
 .open li+li{margin-top:6px;}
 footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--ink-3);}
@@ -227,7 +228,7 @@ footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px;
 <main class="wrap">
 
   <div class="legend">
-    <span class="label">Six stages / one continuing process</span>
+    <span class="label">Six stages / one continuing arc &amp; process</span>
     <span class="keys">
       <span><svg width="34" height="8"><path d="M0 4h34" stroke="#2F4A3C" stroke-width="2"/></svg>Process</span>
       <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="#E9D49F"/></svg>Output carried forward</span>
@@ -496,7 +497,7 @@ footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px;
       </div>
       <div>
         <h3>Open for the board</h3>
-        <ul><li>Do we need an anchor before the method is fixed, or after?</li><li>Do we bring in an external methodology partner, or design in-house?</li><li>Seniority: the top, or one or two levels below, depending on who holds the remit</li><li>Europe only, or along the value chain to Asia?</li></ul>
+        <ul><li>Do we need an anchor before the method is fixed, or after?</li><li>Should we build a list of external methodology partners, to consult during the design phase and potentially support specific areas?</li><li>Seniority: the top, or one or two levels below, depending on who holds the remit</li><li>Europe only, or along the value chain to Asia?</li></ul>
       </div>
     </div>
   </section>
@@ -509,11 +510,13 @@ footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px;
 
   <section class="open" aria-labelledby="open-h">
     <p class="label" id="open-h">To develop before 30 January</p>
+    <p class="open-note">Over January, Milan and Adam will develop the design of the method and the rooms further through learning and relearning: exploring best practice, and inviting the steering group to explore what we are learning and the options it opens up.</p>
     <ol>
-      <li>Method options for each stage, drawing on the board’s templates and experience</li>
+      <li>Method options for each stage, drawing on best practice and the board’s templates and experience</li>
+      <li>A list of external methodology partners to consult during design, and to support specific areas</li>
       <li>The cost of one full room across preparation, the room and follow-up</li>
       <li>A name and identity for the process (this page is a first sketch)</li>
-      <li>The anchor and methodology-partner decisions</li>
+      <li>The anchor decision</li>
     </ol>
   </section>
 
@@ -524,7 +527,7 @@ footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px;
 </main>
 
 <script>
-// The mark alternates between two forms: fine thread (smooth hairline loops) and stipple (dots).
+// Primary mark: fine thread (smooth hairline loops). Stipple (dots) is kept for the participant groups diagram.
 (function(){
   var ns='http://www.w3.org/2000/svg';
   function rng(seed){ var s=seed; return function(){ s=s*16807%2147483647; return (s-1)/2147483646; }; }
@@ -561,10 +564,10 @@ footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px;
   var dm=document.getElementById('dotmark');
   if(dm) thread(dm,50,50,26,44,22,'#D9A93A',1,2.2,21);
 
-  // Badges behind numbers and discs, alternating thread and stipple
+  // Badges behind numbers and discs: the primary fine-thread mark
   function badge(el,color,i,seed){
     var svg=document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('class','weave'); svg.setAttribute('aria-hidden','true');
-    if(i%2===0) thread(svg,50,50,33,45,70,color,0.95,0.4,seed); else stipple(svg,50,50,31,46,16,color,0.95,0.75,seed);
+    thread(svg,50,50,33,45,70,color,0.95,0.4,seed);
     el.insertBefore(svg,el.firstChild);
   }
   var marks={m1:'#9DB8A6',m2:'#7FA08B',m25:'#5E8570',m3:'#2F4A3C',m4:'#D9A93A',m5:'#17251E'};
