@@ -209,12 +209,20 @@ em.it{font-family:var(--display); font-style:italic; font-weight:400;}
 footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--ink-3);}
 :focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important;} }
+.pagenav{display:flex; gap:16px;}
+.pagenav a{color:#BFC8BE; text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px;}
+.pagenav a:hover{color:var(--on-dark); border-bottom-color:var(--gold);}
+.pagenav a[aria-current="page"]{color:var(--on-dark); border-bottom-color:var(--gold);}
+.partner-foot{align-items:center;}
+.partner-foot .logos{display:flex; align-items:center; flex-wrap:wrap; gap:16px 32px;}
+.partner-foot .logos img{display:block; width:auto;}
+.partner-foot .dm{height:22px;} .partner-foot .sth{height:64px;} .partner-foot .ckic{height:38px;}
 </style>
 </head>
 <body>
 <header class="mast">
   <div class="wrap">
-    <div class="topline"><span class="wordmark" aria-label="situation rooms">situation<span class="dotmark" aria-hidden="true"><svg id="dotmark" viewBox="0 0 100 100"></svg></span>rooms</span><span>Method draft for the steering board, 10 December 2026</span></div>
+    <div class="topline"><span class="wordmark" aria-label="situation rooms">situation<span class="dotmark" aria-hidden="true"><svg id="dotmark" viewBox="0 0 100 100"></svg></span>rooms</span><nav class="pagenav" aria-label="Situation rooms pages"><a href="./" aria-current="page">Method</a><a href="../plan/">Plan</a></nav></div>
     <div>
       <p class="label" style="color:#BFC8BE">Dark Matter Labs, Systems Transformation Hub, EIT Climate-KIC</p>
       <h1>Design<br><i>exploration</i></h1>
@@ -520,9 +528,13 @@ footer{border-top:1px solid var(--sage-2); margin-top:40px; padding:16px 0 48px;
     </ol>
   </section>
 
-  <footer>
-    <span>Builds on: the Nutrition Cascade and the Camden cascade map.</span>
-    <span>Situation rooms / method draft / 10 December 2026</span>
+  <footer class="partner-foot">
+    <div class="logos">
+      <img class="dm" src="../../assets/brand/dm-logo-v1-black.svg" alt="Dark Matter Labs" width="132" height="26">
+      <img class="sth" src="../../assets/brand/sth-logo.png" alt="Systems Transformation Hub" width="62" height="72">
+      <img class="ckic" src="../../assets/brand/climate-kic-logo.png" alt="EIT Climate-KIC" width="130" height="40">
+    </div>
+    <span>Situation rooms / method draft for the steering board / 10 December 2026. Builds on the Nutrition Cascade and the Camden cascade map.</span>
   </footer>
 </main>
 
