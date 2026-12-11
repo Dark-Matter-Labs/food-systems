@@ -274,12 +274,24 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
 .partner-foot .logos{display:flex; align-items:center; flex-wrap:wrap; gap:16px 32px;}
 .partner-foot .logos img{display:block; width:auto;}
 .partner-foot .dm{height:22px;} .partner-foot .sth{height:64px;} .partner-foot .ckic{height:38px;}
+
+.ckic-text{display:inline-flex; align-items:center; height:auto !important; font-family:var(--sans, var(--fai-sans)); font-weight:600; font-size:20px; letter-spacing:-0.01em; color:#1B2420; white-space:nowrap;}
+.steps3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px;}
+@media (max-width:760px){ .steps3{grid-template-columns:1fr;} }
+.step3{background:var(--page); border:1px solid var(--sage-2); padding:18px; min-width:0;}
+.step3 .disc{width:76px; height:76px; position:relative; display:grid; place-content:center; font-family:var(--display); font-size:26px; color:var(--moss);}
+.step3 .disc > span{position:relative; z-index:1;}
+.step3 h3{font-family:var(--display); font-weight:500; font-size:21px; margin-top:12px;}
+.step3 p{font-size:14px; color:var(--ink-2); margin-top:6px;}
+.bar.faint{background:repeating-linear-gradient(90deg,#C9D8CC 0 6px,transparent 6px 10px);}
+.stays{margin-top:16px; font-size:14.5px; color:var(--ink-2); max-width:80ch;}
+.stays b{color:var(--ink);}
 </style>
 </head>
 <body>
 <header class="mast">
   <div class="wrap">
-    <div class="topline"><span class="wordmark" aria-label="situation rooms">situation<span class="dotmark" aria-hidden="true"><svg id="dotmark" viewBox="0 0 100 100"></svg></span>rooms</span><nav class="pagenav" aria-label="Situation rooms pages"><a href="../method/">Method</a><a href="./" aria-current="page">Plan</a></nav></div>
+    <div class="topline"><span class="wordmark" aria-label="situation rooms">situation<span class="dotmark" aria-hidden="true"><svg id="dotmark" viewBox="0 0 100 100"></svg></span>rooms</span><nav class="pagenav" aria-label="Situation rooms pages"><a href="../">Summary</a><a href="../method/">Method</a><a href="./" aria-current="page">Plan</a></nav></div>
     <div>
       <p class="label" style="color:#BFC8BE">Working page for Milan and Adam, December 2026</p>
       <h1>Delivery<br><i>plan</i></h1>
@@ -298,8 +310,8 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
     <h2 id="bm-h">How the rooms pay for themselves over time</h2>
     <p class="sub">Seed funding starts the pilot. After that, four streams carry the programme, and each one also widens the network the next room draws on.</p>
     <div class="streams">
-      <div class="stream"><div class="disc" data-weave="#7FA08B"><span>01</span></div><h3>Continuity with each institution</h3><p>Every room ends with a likely workflow inside each organisation. Structuring its portfolio afterwards, through its own framework, is follow-on work the institution can fund.</p></div>
-      <div class="stream"><div class="disc" data-weave="#D9A93A"><span>02</span></div><h3>Hosted rooms</h3><p>Institutions and forums bring us in to run a room with their audiences. They cover venue and convening, and we reach networks we couldn’t reach alone.</p></div>
+      <div class="stream"><div class="disc" data-weave="#7FA08B"><span>01</span></div><h3>Continuity with each institution</h3><p>Every room ends with a likely workflow inside each organisation. Structuring its portfolio afterwards, through its own framework, is follow-on work the institution or the anchor partner can fund.</p></div>
+      <div class="stream"><div class="disc" data-weave="#D9A93A"><span>02</span></div><h3>Anchors and hosts</h3><p>Anchor partners co-fund rooms and share the follow-up. Hosts bring us in to run a room with their audiences, covering venue and convening. Both reach networks we couldn’t reach alone.</p></div>
       <div class="stream"><div class="disc" data-weave="#5E8570"><span>03</span></div><h3>Topic funders</h3><p>Each later room, on labour, ecological assets or materials, is funded by those who care about that risk, lined up one after another.</p></div>
       <div class="stream"><div class="disc" data-weave="#2F4A3C"><span>04</span></div><h3>Core and grants</h3><p>Seed and multi-year grants pay for the standing capability: the method, the models, the brand and the team between rooms.</p></div>
     </div>
@@ -307,96 +319,99 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
       <summary>Detail: how continuity becomes work</summary>
       <ul>
         <li>On day two, each institution leaves with an indicative portfolio and an agreed next step. That next step is the start of a piece of work.</li>
-        <li>Month 1: a working session inside the institution, on its terms. Month 3: the portfolio structured through its own framework, and the frame socialised internally. Month 6: overlaps revisited with the other institutions.</li>
+        <li>In the pilot, follow-up is bounded so it doesn’t outgrow our capacity or budget: an agreed next step and one working session inside each institution, on its terms.</li>
+        <li>Deeper work at months 3 and 6, structuring the portfolio through the institution’s own framework and revisiting overlaps, is an add-on, or is shared with the anchor partner.</li>
         <li>For institutions with budgets, such as central banks, insurers and pension funds, this follow-on work can be contracted. For public bodies it may be in-kind time, data or hosting.</li>
         <li>To decide: who in the delivery team holds each institutional relationship after the room, and how follow-on work is priced.</li>
       </ul>
     </details>
   </section>
 
-  <!-- Hosts and partners -->
+  <!-- Anchors, hosts and partners -->
   <section class="panel" aria-labelledby="host-h">
-    <p class="label">Hosts and partners</p>
-    <h2 id="host-h">Hosts play a part. The arc stays with us.</h2>
-    <p class="sub">Forums such as Alpbach can make a room cheaper and better attended. The longer process of preparation, the method and the follow-through sits with Dark Matter Labs, the Systems Transformation Hub and Climate-KIC.</p>
+    <p class="label">Anchors, hosts and partners</p>
+    <h2 id="host-h">Anchors co-own. Hosts convene. The arc stays with us.</h2>
+    <p class="sub">Finding an anchor partner is the priority. An anchor changes both the dynamic and the cost of a room. A host can make a room cheaper and better attended. One organisation can be both. The longer process of preparation, the method and the follow-through sits with Dark Matter Labs, the Systems Transformation Hub and Climate-KIC.</p>
     <div class="anchor">
       <div>
-        <h3>What a host can bring</h3>
-        <ul><li>Venue, catering and logistics</li><li>Invitations at the right level, and their own audiences</li><li>Co-fundraising, with a shared list so we don’t approach the same funders</li><li>Input and harvest sessions before or after the room</li></ul>
+        <h3>An anchor partner</h3>
+        <ul><li>Co-funds the delivery of a room, starting with room one</li><li>Shares responsibility for follow-up with the institutions in the room</li><li>Holds risk itself and lends the room legitimacy</li><li>Helps find follow-on funding</li></ul>
       </div>
       <div>
-        <h3>What stays with the partners</h3>
-        <ul><li>The method, format and brand</li><li>Scenario design, the three models and the cascade map</li><li>One-to-one interviews and participant relationships</li><li>The portfolios and all follow-through with institutions</li></ul>
+        <h3>A host</h3>
+        <ul><li>Venue, catering and logistics</li><li>Invitations at the right level, and their own audiences</li><li>Co-fundraising, with a shared list so we don’t approach the same funders</li><li>Input and harvest sessions before or after the room</li></ul>
       </div>
     </div>
+    <p class="stays"><b>What stays with the partners:</b> the method, format and brand; scenario design, the models and the cascade map; one-to-one interviews and participant relationships; the portfolios, with follow-through shared with the anchor.</p>
     <details class="more">
-      <summary>Detail: points to agree with any host</summary>
+      <summary>Detail: points to agree with any anchor or host</summary>
       <ul>
         <li>A full room needs at least a day and a half in our format. Anything shorter is offered as an input or harvest session, not as a situation room.</li>
-        <li>Co-branding: the host is credited as host; the room is presented as a situation room by the three partners.</li>
+        <li>Co-branding: an anchor is credited as anchor partner, a host as host; the room is presented as a situation room by the three partners.</li>
         <li>Participant list: jointly agreed, with the final say on seats resting with us, so the people with the remit are in the room.</li>
         <li>Data and outputs: the cascade map, playbook and portfolios belong to the programme and the participating institutions.</li>
-        <li>Money: what the host covers (venue, catering, invitations), what we cover (content, modelling, facilitation), and how co-raised funds are split.</li>
+        <li>Money and follow-up: what the anchor co-funds and which follow-up it carries; what a host covers (venue, catering, invitations); what we cover (content, modelling, facilitation); and how co-raised funds are split.</li>
         <li>Kirsten’s caution on Alpbach: the organisers are open, but decisions can change as more people get involved. Agree the format in writing early.</li>
       </ul>
     </details>
   </section>
 
-  <!-- Timeline -->
+  <!-- Steps and timeline -->
   <section class="panel" aria-labelledby="tl-h">
     <p class="label">Timeline / December 2026 to December 2027</p>
-    <h2 id="tl-h">Three ways to run the food pilot</h2>
-    <p class="sub">The shared work runs the same in each. The pilot route decides when modelling, interviews and invitations have to start, counting back from the room.</p>
+    <h2 id="tl-h">Building it in steps</h2>
+    <p class="sub">We use a cascade of our own. Each step funds and de-risks the next, so we only grow as funding and partners are in place.</p>
+    <div class="steps3">
+      <div class="step3"><div class="disc" data-weave="#7FA08B"><span>1</span></div><h3>Design and anchor</h3><p>Use the Collaborative’s seed to develop the method and find an anchor partner to co-fund room one and its follow-up, and to find follow-on funding.</p></div>
+      <div class="step3"><div class="disc" data-weave="#D9A93A"><span>2</span></div><h3>One to three rooms</h3><p>If more funding is found, hold one to three rooms by Q3 2027, possibly at one of our partners’ events, with Alpbach the priority.</p></div>
+      <div class="step3"><div class="disc" data-weave="#2F4A3C"><span>3</span></div><h3>Repeat</h3><p>Carry what we learn, and the funding each room unlocks, into the next set of rooms.</p></div>
+    </div>
     <div class="gantt-wrap">
       <div class="gantt" role="table" aria-label="Timeline from December 2026 to December 2027">
         <div class="g-row g-head" role="row"><span role="columnheader"></span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
 
         <div class="g-group" role="row"><span>Shared</span></div>
-        <div class="g-row" role="row"><span class="g-label">Design learning, board one-to-ones</span><i class="bar moss" style="grid-column:3/5"></i></div>
+        <div class="g-row" role="row"><span class="g-label">Project manager, from the start</span><i class="bar sage" style="grid-column:3/15"></i></div>
         <div class="g-row" role="row"><span class="g-label">Steering board</span><i class="pin" style="grid-column:3" title="30 January">30 Jan</i></div>
-        <div class="g-row" role="row"><span class="g-label">Brand and name</span><i class="bar sage" style="grid-column:3/5"></i></div>
         <div class="g-row" role="row"><span class="g-label">Funding: VKRF bid, then funds</span><i class="pin gold" style="grid-column:3" title="Bid by 20 January">20 Jan</i><i class="bar gold-soft" style="grid-column:8/15"></i></div>
         <div class="g-row" role="row"><span class="g-label">Events</span><i class="pin" style="grid-column:3" title="Davos breakfast">Davos</i><i class="pin" style="grid-column:4" title="Munich Security Conference">Munich</i><i class="pin" style="grid-column:10" title="European Forum Alpbach">Alpbach</i></div>
 
-        <div class="g-group" role="row"><span>Route A / own room, June</span></div>
-        <div class="g-row" role="row"><span class="g-label">Model (from 20 weeks out)</span><i class="bar sage" style="grid-column:3/7"></i></div>
-        <div class="g-row" role="row"><span class="g-label">Interviews, scenario, rehearsal</span><i class="bar moss" style="grid-column:4/8"></i></div>
-        <div class="g-row" role="row"><span class="g-label">Room, then portfolios</span><i class="pin dark" style="grid-column:8" title="Room, early June">Room</i><i class="bar gold-soft" style="grid-column:8/14"></i></div>
+        <div class="g-group" role="row"><span>Step 1 / design and anchor</span></div>
+        <div class="g-row" role="row"><span class="g-label">Design learning, brand, board one-to-ones</span><i class="bar moss" style="grid-column:2/5"></i></div>
+        <div class="g-row" role="row"><span class="g-label">Find an anchor and follow-on funding</span><i class="bar sage" style="grid-column:2/7"></i></div>
+        <div class="g-row" role="row"><span class="g-label">Possible pilot room with friends</span><i class="bar faint" style="grid-column:5/7"></i><i class="pin dark" style="grid-column:7" title="Pilot room with friends, May, if the seed allows">May?</i></div>
 
-        <div class="g-group" role="row"><span>Route B / hosted at Alpbach, late August</span></div>
-        <div class="g-row" role="row"><span class="g-label">Model (from 20 weeks out)</span><i class="bar sage" style="grid-column:6/10"></i></div>
-        <div class="g-row" role="row"><span class="g-label">Interviews, scenario, rehearsal</span><i class="bar moss" style="grid-column:7/10"></i></div>
-        <div class="g-row" role="row"><span class="g-label">Room, then portfolios</span><i class="pin dark" style="grid-column:10" title="Room at Alpbach, late August">Room</i><i class="bar gold-soft" style="grid-column:10/15"></i></div>
+        <div class="g-group" role="row"><span>Step 2 / one to three rooms, if funded</span></div>
+        <div class="g-row" role="row"><span class="g-label">Model, interviews, scenario</span><i class="bar moss" style="grid-column:6/10"></i></div>
+        <div class="g-row" role="row"><span class="g-label">Rooms, including at Alpbach</span><i class="pin dark" style="grid-column:8" title="Room">Room</i><i class="pin dark" style="grid-column:10" title="Room at Alpbach">Alpbach</i></div>
+        <div class="g-row" role="row"><span class="g-label">Bounded follow-up, shared with the anchor</span><i class="bar gold-soft" style="grid-column:8/13"></i></div>
 
-        <div class="g-group" role="row"><span>Route C / harvest at Alpbach, own room October</span></div>
-        <div class="g-row" role="row"><span class="g-label">Input and harvest at Alpbach</span><i class="pin" style="grid-column:10" title="Input sessions at Alpbach">Harvest</i></div>
-        <div class="g-row" role="row"><span class="g-label">Model, interviews, scenario</span><i class="bar sage" style="grid-column:8/12"></i><i class="bar moss" style="grid-column:9/12"></i></div>
-        <div class="g-row" role="row"><span class="g-label">Room, then portfolios</span><i class="pin dark" style="grid-column:12" title="Own room, October">Room</i><i class="bar gold-soft" style="grid-column:12/15"></i></div>
+        <div class="g-group" role="row"><span>Step 3 / repeat</span></div>
+        <div class="g-row" role="row"><span class="g-label">Next rooms and their funding</span><i class="bar sage" style="grid-column:11/15"></i></div>
       </div>
     </div>
     <div class="routes">
       <details class="more">
-        <summary>Route A: own room in June</summary>
+        <summary>Step 1 in detail: design and anchor, December to April</summary>
         <ul>
-          <li><b>For:</b> earliest proof of the product; full control of format, venue and seats; results ready to show funders and Alpbach by summer.</li>
-          <li><b>Against:</b> highest venue and convening cost; modelling has to start in January, alongside design learning, so the method is less settled.</li>
-          <li><b>Consequences:</b> choose the anchor and venue by the end of January. Start modelling by mid-January and interviews by February. Invitations out by March.</li>
+          <li><b>What the seed pays for:</b> method design and learning, the project manager from the start, the cascade map, and the search for an anchor and follow-on funding.</li>
+          <li><b>Open question:</b> is the seed enough to also pay for a pilot room with friends in May 2027? That would test the method early, at low stakes, before the anchored rooms.</li>
+          <li><b>Consequences:</b> agree the anchor priorities at the 30 January board meeting. Approach anchors in February and March. If a May room goes ahead, invitations go out by March.</li>
         </ul>
       </details>
       <details class="more">
-        <summary>Route B: hosted at Alpbach in late August</summary>
+        <summary>Step 2 in detail: one to three rooms by Q3 2027, if funded</summary>
         <ul>
-          <li><b>For:</b> the host covers venue and convening (saving TBC); access to people such as the Austrian central bank and European funders; co-fundraising.</li>
-          <li><b>Against:</b> dependent on Alpbach agreeing at least a day and a half in our format; later proof; the risk of the room becoming an Alpbach product.</li>
-          <li><b>Consequences:</b> agree terms with Alpbach by the end of February, because they set programme slots early. Start modelling in April and interviews in May.</li>
+          <li><b>Trigger:</b> an anchor co-funds room one, or VKRF or another funder comes through.</li>
+          <li><b>Where:</b> at the anchor, or at one of our partners’ events, with Alpbach the priority. An EU-wide room first would make a DACH-meets-EU room at Alpbach quicker to model.</li>
+          <li><b>Consequences:</b> agree terms with Alpbach by the end of February, because they set programme slots early. Modelling starts about ten weeks before each room, earlier only for add-on models.</li>
         </ul>
       </details>
       <details class="more">
-        <summary>Route C: harvest at Alpbach, own room in October</summary>
+        <summary>Step 3 in detail: repeat</summary>
         <ul>
-          <li><b>For:</b> Kirsten’s suggestion. Alpbach feeds the room without owning it; we gain its audience as input and participants, then run the full room on our terms.</li>
-          <li><b>Against:</b> the latest pilot; two sets of logistics; less saving than Route B.</li>
-          <li><b>Consequences:</b> agree the harvest format with Alpbach by spring. Start modelling in June and interviews in July. Book the October venue by June.</li>
+          <li>Each room’s follow-through with institutions and its anchor becomes evidence and funding for the next.</li>
+          <li>The labour and ecological-assets rooms follow as their funding lines come through. See the series below.</li>
         </ul>
       </details>
     </div>
@@ -405,47 +420,47 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
   <!-- Budget -->
   <section class="panel" aria-labelledby="bud-h">
     <p class="label">Budget / seed phase of about €114k</p>
-    <h2 id="bud-h">What the seed covers, and where it can stretch</h2>
-    <p class="sub">About €114k is committed: roughly half from the Systems Transformation Hub side, including €10k from Climate-KIC with the rest from the Club of Rome and Earth4All, and half from Dark Matter Labs. Two choices are likely to make the biggest difference: who leads phase one, and whether the pilot is hosted.</p>
+    <h2 id="bud-h">What the seed covers, and what is extra</h2>
+    <p class="sub">About €114k is committed: roughly half from the Systems Transformation Hub side, including €10k from Climate-KIC with the rest from the Club of Rome and Earth4All, and half from Dark Matter Labs. The biggest swings are likely to come from finding an anchor partner, and from which add-ons we take on.</p>
     <p class="tbc-note">Costs are to be confirmed. Milan and Adam are still working through the method and approach, and those choices will shape the budget significantly.</p>
     <div class="table-wrap">
       <table class="budget">
-        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Full: PM from January, own venue</th><th scope="col" class="num">Lean: Milan and Adam lead to March, hosted room</th></tr></thead>
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Minimum</th><th scope="col" class="num">Add-ons</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Method design and learning</th><td class="num">TBC</td><td class="num">TBC</td></tr>
-          <tr><th scope="row">Project management and coordination</th><td class="num">TBC</td><td class="num">TBC</td></tr>
-          <tr><th scope="row">Three models and content</th><td class="num">TBC</td><td class="num">TBC</td></tr>
-          <tr><th scope="row">Interviews and scenario</th><td class="num">TBC</td><td class="num">TBC</td></tr>
-          <tr><th scope="row">The room, including the future food dinner</th><td class="num">TBC</td><td class="num">TBC</td></tr>
-          <tr><th scope="row">Follow-through: portfolio workflows</th><td class="num">TBC</td><td class="num">TBC</td></tr>
-          <tr><th scope="row">Brand and identity</th><td class="num">TBC</td><td class="num">TBC</td></tr>
-          <tr><th scope="row">Seeding events (no more than 10%)</th><td class="num">TBC</td><td class="num">TBC</td></tr>
+          <tr><th scope="row">Project management and coordination, from the start</th><td class="num">TBC</td><td class="num">–</td></tr>
+          <tr><th scope="row">Method design and learning</th><td class="num">TBC</td><td class="num">–</td></tr>
+          <tr><th scope="row">Modelling: the cascade map, then models B and C</th><td class="num">TBC</td><td class="num">TBC</td></tr>
+          <tr><th scope="row">Interviews and scenario</th><td class="num">TBC</td><td class="num">–</td></tr>
+          <tr><th scope="row">The room, then the future food dinner</th><td class="num">TBC</td><td class="num">TBC</td></tr>
+          <tr><th scope="row">Follow-up: a next step and one session, then six months</th><td class="num">TBC</td><td class="num">TBC</td></tr>
+          <tr><th scope="row">Brand and identity</th><td class="num">TBC</td><td class="num">–</td></tr>
+          <tr><th scope="row">Seeding events (no more than 10%)</th><td class="num">TBC</td><td class="num">–</td></tr>
           <tr class="total"><th scope="row">Total</th><td class="num">TBC</td><td class="num">TBC</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="caption">The lines show what the seed needs to cover. Figures will follow once the method and approach are settled. Then we can see whether the full route needs extra funding, for example from VKRF, and how far the lean route stretches the seed.</p>
+    <p class="caption">The minimum is what the pilot needs to test its hypotheses. Add-ons are taken on only if time, budget or an anchor partner allow.</p>
     <details class="more">
-      <summary>Detail: Milan and Adam leading phase one without a project manager</summary>
+      <summary>Detail: the project manager from the start</summary>
       <ul>
-        <li>January to March is mostly design learning, board one-to-ones, the VKRF bid and brand. That is work Milan and Adam would lead anyway.</li>
-        <li>The project manager joins from April, when interviews, modelling logistics and venue booking start. That saves project management cost (amount TBC) and keeps the project manager’s time for delivery.</li>
-        <li>The risk: Milan and Adam’s other commitments. Set a check at the 30 January board meeting, and bring the project manager forward if Route A is chosen.</li>
+        <li>The project manager joins from the beginning, not later. The earlier they are part of the work and learn how it runs, the better, for them and for Milan and Adam.</li>
+        <li>In step 1 they set up the anchor search, the shared log of interest and the logistics for a possible May room.</li>
       </ul>
     </details>
     <details class="more">
-      <summary>Detail: where hosting saves money</summary>
+      <summary>Detail: where anchors and hosts save money</summary>
       <ul>
-        <li>Venue, catering, accommodation for the team and convening time make up most of the room line. A host covering these would bring that line down substantially (amount TBC).</li>
-        <li>The future food dinner can be co-designed with the host’s caterer, keeping the three futures and the staging ours.</li>
-        <li>Content, modelling, facilitation and follow-through cost the same either way. Hosting saves on the event, not the product.</li>
+        <li>An anchor co-funds delivery and can carry part of the follow-up, the line most likely to grow beyond our capacity.</li>
+        <li>A host covering venue, catering, accommodation and convening time would bring the room line down substantially (amount TBC).</li>
+        <li>The future food dinner can be co-designed with a host’s caterer, keeping the three futures and the staging ours.</li>
+        <li>Content, modelling and facilitation cost the same either way. Hosting saves on the event, not the product.</li>
       </ul>
     </details>
     <details class="more">
       <summary>Detail: the rest of year one</summary>
       <ul>
         <li>The full-year cost is TBC. It will follow from the cost of one full room, once the method and approach are settled.</li>
-        <li>That figure, times the rooms in the sequence below, less hosting savings and institutional contributions, gives the fundraising target.</li>
+        <li>That figure, times the rooms in the sequence below, less anchor and host contributions, gives the fundraising target.</li>
       </ul>
     </details>
   </section>
@@ -459,10 +474,10 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
       <table class="series">
         <thead><tr><th scope="col">Room</th><th scope="col">Funding in view</th><th scope="col">Status</th><th scope="col">Earliest</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Food and nutrition (pilot)</th><td>Seed of about €114k; VKRF (bid by 20 January, funds from June or July, possibly multi-year); JRC interest in linking to its forecasting</td><td>Seed committed</td><td>June to October 2027</td></tr>
+          <tr><th scope="row">Food and nutrition (pilot)</th><td>Seed of about €114k; VKRF (bid by 20 January, funds from June or July, possibly multi-year); JRC interest in linking to its forecasting</td><td>Seed committed</td><td>May to August 2027</td></tr>
           <tr><th scope="row">The future of labour</th><td>A funding line Indy is developing; links to lead markets and skills discussions</td><td>In development</td><td>Late 2027</td></tr>
           <tr><th scope="row">Ecological assets</th><td>A second funding line Indy is developing, for crises around assets such as the Arctic</td><td>In development</td><td>2028</td></tr>
-          <tr><th scope="row">Materials</th><td>Interest from Louis Akenji</td><td>Candidate</td><td>To decide</td></tr>
+          <tr><th scope="row">Materials</th><td>Interest from Lewis Akenji</td><td>Candidate</td><td>To decide</td></tr>
           <tr><th scope="row">Hosted rooms</th><td>Hosts cover venue and convening: Alpbach, the European Parliament (Greens, EPP), Hamburg Sustainability Forum</td><td>Conversations</td><td>From August 2027</td></tr>
           <tr><th scope="row">Rooms for one institution</th><td>Paid by the institution, run inside it, for its own teams and partners</td><td>To develop after the pilot</td><td>2028</td></tr>
         </tbody>
@@ -489,7 +504,7 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
       <details class="more ev"><summary><b>Munich Security Conference</b><span>February / possible session</span></summary>
         <ul><li>A possible session on lead markets and security. Seeding interest, not a situation room.</li><li>Owner: Kirsten exploring. We would not pay for a slot.</li><li>Decide by: the 30 January board meeting.</li></ul></details>
       <details class="more ev"><summary><b>European Forum Alpbach</b><span>Late August / host or harvest</span></summary>
-        <ul><li>Routes B and C above. Tina and Mirta are keen; Alpbach has offered to co-fundraise.</li><li>Access to the Austrian central bank, European funders and others.</li><li>Decide by: end of February, so Alpbach can set the slot.</li></ul></details>
+        <ul><li>A host for a step 2 room, the priority among partner events. Tina and Mirta are keen; Alpbach has offered to co-fundraise.</li><li>Access to the Austrian central bank, European funders and others.</li><li>Decide by: end of February, so Alpbach can set the slot.</li></ul></details>
       <details class="more ev"><summary><b>European Parliament</b><span>2027 / possible host</span></summary>
         <ul><li>Interest from the Greens and the EPP in hosting a room.</li><li>Best suited to a later room, once the pilot has shown the format.</li></ul></details>
       <details class="more ev"><summary><b>Hamburg Sustainability Forum</b><span>2027 / to explore</span></summary>
@@ -505,13 +520,14 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
       <table class="series light">
         <thead><tr><th scope="col">By</th><th scope="col">What</th><th scope="col">Who</th><th scope="col">If it slips</th></tr></thead>
         <tbody>
+          <tr><td class="when">January</td><td>Project manager in post, from the start</td><td>Dark Matter Labs</td><td>Set-up falls to Milan and Adam, and the project manager learns the work late</td></tr>
           <tr><td class="when">Early January</td><td>Davos breakfast decision</td><td>Kirsten</td><td>The slot goes to another group</td></tr>
           <tr><td class="when">20 January</td><td>VKRF bid</td><td>Milan and Sandrine</td><td>No multi-year funding before 2028</td></tr>
-          <tr><td class="when">30 January</td><td>Board meeting: pilot route, methodology partners, brand, project manager timing</td><td>Steering board, on our proposals</td><td>Route A becomes impossible; modelling starts late</td></tr>
-          <tr><td class="when">End of February</td><td>Agree terms with Alpbach (Routes B or C)</td><td>Milan and Adam</td><td>Alpbach fills the slot; fall back to Route A or C</td></tr>
-          <tr><td class="when">March</td><td>Cost of one full room; fundraising target for the series</td><td>Milan and Adam</td><td>Pitches go out without a number</td></tr>
-          <tr><td class="when">April</td><td>Project manager in post (lean route)</td><td>Dark Matter Labs</td><td>Interviews and logistics fall to Milan and Adam</td></tr>
-          <tr><td class="when">20 weeks before the room</td><td>Modelling starts</td><td>Topic lead and modellers</td><td>Only one or two models, so a weaker comparison</td></tr>
+          <tr><td class="when">30 January</td><td>Board meeting: pilot hypotheses, anchor priorities, methodology partners, brand</td><td>Steering board, on our proposals</td><td>The anchor search starts late, and a May room is out of reach</td></tr>
+          <tr><td class="when">February to March</td><td>Approach anchor partners</td><td>Milan, Adam and the steering board</td><td>Step 2 has no co-funding; rooms slip past Q3</td></tr>
+          <tr><td class="when">End of February</td><td>Agree terms with Alpbach for a step 2 room</td><td>Milan and Adam</td><td>Alpbach fills the slot</td></tr>
+          <tr><td class="when">March</td><td>Decide whether the seed pays for a pilot room with friends in May</td><td>Milan and Adam</td><td>No early test of the method before the anchored rooms</td></tr>
+          <tr><td class="when">About 10 weeks before a room</td><td>Modelling starts (earlier only for add-on models)</td><td>Topic lead and modellers</td><td>Only the minimum model, so no comparison</td></tr>
           <tr><td class="when">12 weeks before</td><td>Invitations out, interviews begin</td><td>Project manager</td><td>Senior diaries are full; the wrong seats get filled</td></tr>
           <tr><td class="when">8 weeks before</td><td>Scenario and dinner design start</td><td>Topic lead</td><td>No time to rehearse</td></tr>
           <tr><td class="when">1 week before</td><td>Full rehearsal</td><td>Whole team</td><td>The room runs untested</td></tr>
@@ -524,7 +540,7 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
     <div class="logos">
       <img class="dm" src="../../assets/brand/dm-logo-v1-black.svg" alt="Dark Matter Labs" width="132" height="26">
       <img class="sth" src="../../assets/brand/sth-logo.png" alt="Systems Transformation Hub" width="62" height="72">
-      <img class="ckic" src="../../assets/brand/climate-kic-logo.png" alt="EIT Climate-KIC" width="130" height="40">
+      <span class="ckic ckic-text" role="img" aria-label="Climate-KIC">Climate-KIC</span>
     </div>
     <span>Situation rooms / delivery plan / December 2026</span>
   </footer>
