@@ -288,7 +288,8 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
 .stays b{color:var(--ink);}
 
 .background{margin-top:40px;}
-.cards{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:12px;}
+.cards{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:12px;}
+@media (max-width:1100px){ .cards{grid-template-columns:repeat(3,1fr);} }
 @media (max-width:900px){ .cards{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:520px){ .cards{grid-template-columns:1fr;} }
 .card-link{display:flex; flex-direction:column; gap:6px; padding:18px; background:var(--page); border:1px solid var(--sage-2); border-top:3px solid var(--gold); text-decoration:none; color:var(--ink); min-width:0; transition:border-color .2s;}
@@ -302,7 +303,7 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
 <body>
 <header class="mast">
   <div class="wrap">
-    <div class="topline"><span class="wordmark" aria-label="situation labs">situation<span class="dotmark" aria-hidden="true"><svg id="dotmark" viewBox="0 0 100 100"></svg></span>labs</span><nav class="pagenav" aria-label="Situation Labs pages"><a href="./" aria-current="page">Summary</a><a href="method/">Method</a><a href="plan/">Plan</a></nav></div>
+    <div class="topline"><span class="wordmark" aria-label="situation labs">situation<span class="dotmark" aria-hidden="true"><svg id="dotmark" viewBox="0 0 100 100"></svg></span>labs</span><nav class="pagenav" aria-label="Situation Labs pages"><a href="./" aria-current="page">Summary</a><a href="method/">Method</a><a href="plan/">Plan</a><a href="learning-note-1.html">Learning note</a></nav></div>
     <div>
       <p class="label" style="color:#BFC8BE">Dark Matter Labs, Systems Transformation Hub, Climate-KIC</p>
       <h1>Situation Labs</h1>
@@ -395,6 +396,7 @@ details.ev > summary span{font-weight:500; font-size:13px; color:var(--ink-3); m
       <a class="card-link" href="method/"><span class="label">Method</span><b>Design exploration</b><span>The six stages, the pilot, the models, the room, portfolios and participants.</span></a>
       <a class="card-link" href="plan/"><span class="label">Plan</span><b>Delivery plan</b><span>Business model, anchors and hosts, steps and timeline, budget, events and deadlines.</span></a>
       <a class="card-link" href="../situation-rooms.html"><span class="label">For backers</span><b>Concept note</b><span>The public-facing case for supporting the programme.</span></a>
+      <a class="card-link" href="learning-note-1.html"><span class="label">Learning note 1</span><b>Cascading impacts</b><span>Ten insights on how insurance and finance are behaving, from the 14 December workshop. Internal only.</span></a>
       <a class="card-link" href="../nutrition-continuity-exercise.html"><span class="label">Earlier planning</span><b>Discussion draft</b><span>Where this started: the first framing, governance and participant shortlist.</span></a>
     </div>
   </section>
