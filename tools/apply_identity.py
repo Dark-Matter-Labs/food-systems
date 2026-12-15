@@ -142,6 +142,17 @@ def element_tile(page):
 def site_bar(page):
     is_home = page["file"] == "index.html"
     root = up(page)
+    if page.get("standalone"):
+        # A standalone page carries no links into or out of the site.
+        return f"""<!-- fai:bar -->
+<div class="fai-bar">
+  <div class="fai-bar__inner">
+    <span class="fai-bar__dm"><img class="fai-bar__lockup" src="{root}assets/brand/dm-logo-v1-white.svg" alt="Dark Matter Labs" width="102" height="20"><img class="fai-bar__stamp" src="{root}assets/brand/dm-stamp-white.svg" alt="Dark Matter Labs" width="20" height="20"></span>
+    <span class="fai-bar__sep" aria-hidden="true"></span>
+    <span class="fai-bar__mission">{html.escape(page["name"])}</span>
+  </div>
+</div>
+<!-- /fai:bar -->"""
 
     def link(href, label):
         current = ' aria-current="page"' if href == page["file"] else ""
@@ -167,6 +178,14 @@ def site_bar(page):
 
 
 def site_footer(page):
+    if page.get("standalone"):
+        return """<!-- fai:footer -->
+<footer class="fai-footer">
+  <div class="fai-footer__inner">
+    <span>Part of Dark Matter Labs' xCO portfolio, expanding civilizational optionality.</span>
+  </div>
+</footer>
+<!-- /fai:footer -->"""
     return f"""<!-- fai:footer -->
 <footer class="fai-footer">
   <div class="fai-footer__inner">

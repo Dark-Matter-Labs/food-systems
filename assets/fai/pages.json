@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per page. n = position in the library table, sym = two-letter element symbol (unique), name = short name for the site bar, short = optional shorter name for the library tile, title/summary = library listing, scope = london | camden | islington | hackney, status = live | draft, listed = shown in the library, pdf = a snapshot exists in assets/library-pdfs/. surface = paper | canvas (STYLE.md rule 1). social_title and social_photo optionally override the sharing card. summary is also the page's meta description. font_href optionally adds a second Google Fonts stylesheet (the BR/ pages use Work Sans).",
+  "_comment": "One entry per page. n = position in the library table, sym = two-letter element symbol (unique), name = short name for the site bar, short = optional shorter name for the library tile, title/summary = library listing, scope = london | camden | islington | hackney, status = live | draft, listed = shown in the library, pdf = a snapshot exists in assets/library-pdfs/. surface = paper | canvas (STYLE.md rule 1). social_title and social_photo optionally override the sharing card. summary is also the page's meta description. font_href optionally adds a second Google Fonts stylesheet (the BR/ pages use Work Sans). standalone = true gives the page a site bar and footer with no links, so it cannot be used to reach the rest of the site.",
   "pages": [
     {
       "n": 1,
@@ -340,7 +340,8 @@
       "title": "Situation Labs",
       "summary": "What if we could organise around a situation before it becomes a crisis? Small labs for finance and policy leaders, starting with food.",
       "pdf": false,
-      "surface": "paper"
+      "surface": "paper",
+      "standalone": true
     },
     {
       "n": 27,
