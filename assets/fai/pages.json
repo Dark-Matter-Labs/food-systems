@@ -367,6 +367,20 @@
       "summary": "Who could build hundreds of small farm water stores across Tayside, and how a regional programme could pay for itself.",
       "surface": "paper",
       "font_href": "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap"
+    },
+    {
+      "n": 29,
+      "sym": "Ln",
+      "file": "situation-rooms/learning-note-1.html",
+      "name": "Learning note 1",
+      "scope": "london",
+      "status": "live",
+      "listed": false,
+      "title": "Cascading impacts: ten insights",
+      "summary": "Internal learning note from the Cascading Impacts workshop: ten insights on how insurance and finance are behaving.",
+      "pdf": false,
+      "surface": "canvas",
+      "font_href": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap"
     }
   ]
 }
